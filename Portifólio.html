@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico Profissional: José Alves Camêlo Neto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f3f4f6; /* Slate 100 */
+        }
+       
+        /* Vibrant Palette based on "Energetic & Playful" / Blue-Orange Tech Theme */
+        :root {
+            --color-primary: #2563EB;   /* Blue 600 */
+            --color-secondary: #F97316; /* Orange 500 */
+            --color-dark: #1E293B;      /* Slate 800 */
+            --color-light: #FFFFFF;
+            --color-accent: #06B6D4;    /* Cyan 500 */
+        }
+
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+       
+        /* Chart Container Styling Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint for large screens */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Timeline Custom Styling (No SVG) */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+       
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            z-index: 10;
+        }
+    </style>
+    <!--
+        NARRATIVE PLAN:
+        1. HEADER: Introduction and Value Proposition (Business + Code).
+        2. SECTION 1 - CAREER VELOCITY: Line Chart showing growth in responsibility.
+        3. SECTION 2 - SKILL HYBRIDITY: Radar Chart comparing Dev skills vs. Process/Business skills.
+        4. SECTION 3 - TECH STACK: Doughnut Chart of tool proficiency.
+        5. SECTION 4 - PROJECT PORTFOLIO: Cards + Stacked Bar Chart showing tech used per project.
+        6. SECTION 5 - TIMELINE: Detailed work history using CSS layout.
+        7. FOOTER: Contact.
+       
+        NO SVG USED. NO MERMAID JS USED.
+        PALETTE: Blue (Tech), Orange (Action/Transition), Cyan (Future).
+    -->
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-gradient-to-r from-blue-700 to-cyan-600 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">JOSÉ ALVES CAMÊLO NETO</h1>
+            <p class="text-xl md:text-2xl font-light mb-6 opacity-90">Desenvolvedor Full-stack & Especialista em Automação de Negócios</p>
+            <div class="inline-block bg-orange-500 text-white font-bold py-2 px-6 rounded-full shadow-md transform transition hover:scale-105">
+                Transição de Carreira: Faturamento ➔ Desenvolvimento
+            </div>
+            <p class="mt-8 max-w-2xl mx-auto text-blue-100 leading-relaxed">
+                Transformando 2+ anos de experiência em lógica de negócios em soluções de código eficientes.
+                Especialista em identificar gargalos administrativos e resolvê-los com Python, FastAPI e React.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+
+        <!-- Section 1: Career Velocity (Line Chart) -->
+        <section class="bg-white rounded-xl shadow-md p-6 border-l-8 border-blue-600">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Velocidade de Carreira</h2>
+                <p class="text-gray-600 text-sm mt-2">
+                    Este gráfico ilustra a rápida evolução do nível de responsabilidade técnica de José.
+                    De tarefas manuais como Aprendiz, ele rapidamente ascendeu para a criação de sistemas autônomos
+                    como Analista, demonstrando uma curva de aprendizado agressiva.
+                </p>
+            </div>
+            <div class="w-full flex justify-center">
+                <div class="chart-container">
+                    <canvas id="careerChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Skill Ecosystem (Radar Chart) -->
+        <section class="bg-white rounded-xl shadow-md p-6 border-l-8 border-orange-500">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">O Perfil Híbrido</h2>
+                <p class="text-gray-600 text-sm mt-2">
+                    Diferente de um júnior comum, José possui um equilíbrio raro. O gráfico de radar revela
+                    sua força dupla: domínio de <strong>Lógica de Negócio/Processos</strong> (herdada do Faturamento)
+                    combinada com uma base técnica crescente em <strong>Back-end e Front-end</strong>.
+                </p>
+            </div>
+            <div class="w-full flex justify-center">
+                <div class="chart-container">
+                    <canvas id="skillsRadar"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Technical Arsenal (Doughnut Chart) -->
+        <section class="bg-white rounded-xl shadow-md p-6 border-l-8 border-cyan-500 md:col-span-1">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Arsenal Tecnológico</h2>
+                <p class="text-gray-600 text-sm mt-2">
+                    Distribuição das ferramentas utilizadas em seus projetos de automação.
+                    <strong>Python</strong> é o motor principal, impulsionando a lógica de back-end,
+                    enquanto o ecossistema <strong>React/JS</strong> compõe a interface do usuário.
+                </p>
+            </div>
+            <div class="w-full flex justify-center">
+                <div class="chart-container">
+                    <canvas id="techDoughnut"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Project Portfolio Analysis (Stacked Bar Chart) -->
+        <section class="bg-white rounded-xl shadow-md p-6 border-l-8 border-indigo-600 md:col-span-1">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Complexidade dos Projetos</h2>
+                <p class="text-gray-600 text-sm mt-2">
+                    Análise da stack tecnológica por projeto. O <strong>Energy-Flex</strong> destaca-se como
+                    uma solução Full-stack completa, enquanto o <strong>Billing</strong> foca pesadamente em
+                    automação Python.
+                </p>
+            </div>
+            <div class="w-full flex justify-center">
+                <div class="chart-container">
+                    <canvas id="projectsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Detailed Project Cards (Full Width) -->
+        <section class="md:col-span-2">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-8">Portfólio de Soluções</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Projeto Billing</h3>
+                    <div class="text-xs font-bold text-blue-600 uppercase mb-3">Automação Desktop</div>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Sistema Python para automatizar o setor de faturamento. Extração de dados de PDF e geração de relatórios.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">Python</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">Tkinter</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">Excel</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-orange-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Integração Boletos</h3>
+                    <div class="text-xs font-bold text-orange-600 uppercase mb-3">Integração API</div>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Automação Python conectando API de boletos com sistema de cobrança. Eliminação de processo manual.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">Python</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">REST API</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">JSON</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-green-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Chatbot WhatsApp</h3>
+                    <div class="text-xs font-bold text-green-600 uppercase mb-3">Backend Async</div>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Bot para 2ª via de boletos e histórico de consumo. Uso de requisições assíncronas para alta performance.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">FastAPI</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">AsyncIO</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-purple-500">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Energy-Flex</h3>
+                    <div class="text-xs font-bold text-purple-600 uppercase mb-3">SaaS Full-stack</div>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Plataforma completa para gestão de energia por assinatura. O ápice da aplicação das habilidades full-stack.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">React</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">TypeScript</span>
+                        <span class="px-2 py-1 bg-gray-100 text-xs rounded text-gray-600">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Professional Timeline (HTML/CSS) -->
+        <section class="md:col-span-2 bg-white rounded-xl shadow-md p-8 relative overflow-hidden">
+            <h2 class="text-3xl font-black text-center text-gray-800 mb-12">Cronologia Profissional</h2>
+           
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gray-200"></div>
+
+                <!-- Timeline Item 1 -->
+                <div class="md:flex justify-between items-center mb-12 relative w-full">
+                    <div class="md:w-5/12 text-right pr-8 order-1">
+                        <h3 class="font-bold text-xl text-blue-800">Analista de Faturamento</h3>
+                        <p class="font-semibold text-gray-600">9Energia</p>
+                        <p class="text-sm text-gray-500">03/2025 - Atual</p>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow z-10"></div>
+                    <div class="md:w-5/12 pl-8 order-2 bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600 mt-4 md:mt-0">
+                        <p class="text-sm text-gray-700">Implementação de nova versão do sistema em Python. Integração de chatbot e gestão de processos complexos.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="md:flex justify-between items-center mb-12 relative w-full">
+                    <div class="md:w-5/12 text-right pr-8 order-1 md:order-2 md:text-left md:pl-8 md:pr-0">
+                         <h3 class="font-bold text-xl text-blue-700">Assistente de Faturamento</h3>
+                        <p class="font-semibold text-gray-600">9Energia</p>
+                        <p class="text-sm text-gray-500">11/2024 - 02/2025</p>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow z-10"></div>
+                    <div class="md:w-5/12 pl-8 order-2 md:order-1 md:text-right md:pl-0 md:pr-8 bg-gray-50 p-4 rounded-lg border-l-4 md:border-l-0 md:border-r-4 border-blue-400 mt-4 md:mt-0">
+                        <p class="text-sm text-gray-700">Criação de sistema Python para automação de tarefas. Eliminação de processos manuais e gargalos.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="md:flex justify-between items-center mb-12 relative w-full">
+                    <div class="md:w-5/12 text-right pr-8 order-1">
+                        <h3 class="font-bold text-xl text-blue-600">Auxiliar Administrativo</h3>
+                        <p class="font-semibold text-gray-600">9Energia</p>
+                        <p class="text-sm text-gray-500">05/2024 - 10/2024</p>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-400 rounded-full border-4 border-white shadow z-10"></div>
+                    <div class="md:w-5/12 pl-8 order-2 bg-gray-50 p-4 rounded-lg border-l-4 border-blue-300 mt-4 md:mt-0">
+                        <p class="text-sm text-gray-700">Implementação de novos processos e auditorias com ferramentas modernas de Excel.</p>
+                    </div>
+                </div>
+
+                 <!-- Timeline Item 4 -->
+                 <div class="md:flex justify-between items-center relative w-full">
+                    <div class="md:w-5/12 text-right pr-8 order-1 md:order-2 md:text-left md:pl-8 md:pr-0">
+                        <h3 class="font-bold text-xl text-gray-600">Aprendiz</h3>
+                        <p class="font-semibold text-gray-500">Soma Consultoria</p>
+                        <p class="text-sm text-gray-500">01/2023 - 05/2024</p>
+                    </div>
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gray-400 rounded-full border-4 border-white shadow z-10"></div>
+                    <div class="md:w-5/12 pl-8 order-2 md:order-1 md:text-right md:pl-0 md:pr-8 bg-gray-50 p-4 rounded-lg border-l-4 md:border-l-0 md:border-r-4 border-gray-300 mt-4 md:mt-0">
+                        <p class="text-sm text-gray-700">Aprendizado fundamental dos processos de faturamento e comunicação corporativa.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-4">Vamos conectar?</h2>
+            <div class="flex justify-center space-x-6 mb-6">
+                <span class="px-4 py-2 bg-gray-700 rounded-full text-sm">netoalvescamelo@gmail.com</span>
+                <span class="px-4 py-2 bg-gray-700 rounded-full text-sm">(85) 99703-2577</span>
+            </div>
+            <p class="text-gray-400 text-sm">Infográfico gerado com base no currículo de José Alves Camêlo Neto.</p>
+        </div>
+    </footer>
+
+    <!-- Chart.js Logic -->
+    <script>
+        // --- UTILITIES ---
+        // Helper for wrapping labels > 16 chars
+        const wrapLabel = (str) => {
+            if (str.length <= 16) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+
+        // Shared Tooltip Config (MANDATORY)
+        const sharedTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Career Velocity (Line Chart) ---
+        // Mapping roles to a "Tech Impact Score" (1-10)
+        // Aprendiz: 2 (Learning), Auxiliar: 4 (Excel), Assistente: 7 (Python Automation), Analista: 9 (Full System Dev)
+        const ctxCareer = document.getElementById('careerChart').getContext('2d');
+        new Chart(ctxCareer, {
+            type: 'line',
+            data: {
+                labels: ['Jan 2023 (Aprendiz)', 'Maio 2024 (Auxiliar)', 'Nov 2024 (Assistente)', 'Mar 2025 (Analista)'],
+                datasets: [{
+                    label: 'Impacto Técnico & Complexidade',
+                    data: [2, 4, 7, 9],
+                    borderColor: '#2563EB', // Blue 600
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#F97316', // Orange 500
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10,
+                        title: { display: true, text: 'Nível de Automação/Complexidade' },
+                        grid: { color: '#e5e7eb' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- CHART 2: Skill Ecosystem (Radar Chart) ---
+        const rawSkillLabels = ['Back-end (Python/API)', 'Front-end (React/TS)', 'Banco de Dados (SQL)', 'Lógica de Negócio', 'Mapeamento de Processos', 'DevOps/Git'];
+        const processedSkillLabels = rawSkillLabels.map(wrapLabel);
+
+        const ctxSkills = document.getElementById('skillsRadar').getContext('2d');
+        new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: processedSkillLabels,
+                datasets: [{
+                    label: 'Nível de Competência',
+                    data: [85, 70, 75, 95, 90, 60], // High marks for Business Logic (CV strength)
+                    backgroundColor: 'rgba(249, 115, 22, 0.2)', // Orange 500 transparent
+                    borderColor: '#F97316',
+                    pointBackgroundColor: '#2563EB',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#2563EB'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e5e7eb' },
+                        grid: { color: '#e5e7eb' },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false } // Hide numbers for cleaner look
+                    }
+                },
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- CHART 3: Tech Arsenal (Doughnut Chart) ---
+        // Frequency of mention in Projects
+        const ctxTech = document.getElementById('techDoughnut').getContext('2d');
+        new Chart(ctxTech, {
+            type: 'doughnut',
+            data: {
+                labels: ['Python Ecosystem', 'React/JS Ecosystem', 'Database/SQL', 'Tools (Git/API)'],
+                datasets: [{
+                    data: [50, 25, 15, 10], // Python is dominant in CV
+                    backgroundColor: [
+                        '#2563EB', // Blue 600
+                        '#06B6D4', // Cyan 500
+                        '#F97316', // Orange 500
+                        '#64748B'  // Slate 500
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, padding: 20, font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4: Project Complexity (Stacked Bar Chart) ---
+        // Analyzing what layers are involved in each project
+        const projectLabels = ['Billing', 'Integração', 'Chatbot', 'Energy-Flex'].map(wrapLabel);
+       
+        const ctxProjects = document.getElementById('projectsChart').getContext('2d');
+        new Chart(ctxProjects, {
+            type: 'bar',
+            data: {
+                labels: projectLabels,
+                datasets: [
+                    {
+                        label: 'Front-end',
+                        data: [20, 0, 0, 40], // Billing has Tkinter(20), Energy-Flex has React(40)
+                        backgroundColor: '#06B6D4', // Cyan
+                    },
+                    {
+                        label: 'Back-end/Logic',
+                        data: [60, 80, 80, 40], // Strong Python logic in all
+                        backgroundColor: '#2563EB', // Blue
+                    },
+                    {
+                        label: 'Data/DB',
+                        data: [20, 20, 20, 20], // Excel or SQL interactions
+                        backgroundColor: '#F97316', // Orange
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, display: false } // Hide y-axis for cleaner "composition" look
+                },
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, padding: 10, font: { size: 10 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
